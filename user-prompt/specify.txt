@@ -1,0 +1,117 @@
+
+SYSTEM: Agent Lifecycle (Microservices)
+
+* Each service must be deployed independently.
+* No shared build system allowed.
+
+---
+
+SERVICES:
+
+1. AGENT-SERVICE
+
+   * Create Agent
+   * Update Agent
+   * Activate/Deactivate
+   * Get/List Agents
+
+2. PUBLISH-SERVICE
+
+   * Publish Agent
+   * Unpublish Agent
+   * Get Published Agents
+   * Calls Agent-Service to validate agent
+
+3. SUBSCRIPTION-SERVICE
+
+   * Subscribe to Agent
+   * Unsubscribe
+   * List Subscriptions
+   * Calls Agent-Service to validate agent
+
+---
+
+ENTITIES:
+
+Agent:
+
+	* id
+	* name
+	* status
+	* createdAt
+
+Publish:
+
+	* id
+	* agentId
+	* status
+	* publishedAt
+
+Subscription:
+
+	* id
+	* agentId
+	* userId
+	* status
+
+---
+
+API CONTRACTS:
+
+AGENT-SERVICE
+	POST   /agents
+	GET    /agents/{id}
+	GET    /agents
+	PUT    /agents/{id}
+	DELETE /agents/{id}
+
+PUBLISH-SERVICE
+	POST /publish/{agentId}
+	POST /unpublish/{agentId}
+	GET  /published
+
+SUBSCRIPTION-SERVICE
+	POST /subscribe
+	POST /unsubscribe
+	GET  /subscriptions
+
+---
+NON-FUNCTIONAL ADDITIONS:
+
+SWAGGER / OPENAPI:
+
+- Each service must expose:
+  * /swagger-ui.html
+  * /v3/api-docs
+
+- API documentation must include:
+  *  Request schema
+  *  Response schema
+  *  HTTP status codes
+  *  Example payloads
+
+---
+
+TESTING REQUIREMENTS
+
+AGENT SERVICE:
+	*  Test createAgent()
+	*  Test getAgentById()
+	*  Test updateAgent()
+	*  Test deleteAgent()
+
+PUBLISH SERVICE:
+	*  Test publishAgent()
+	*  Test invalid agent scenario
+
+SUBSCRIPTION SERVICE:
+	*  Test subscribe()
+	*  Test unsubscribe()
+
+---
+VERSIONING:
+
+- API versioning via URI:
+  /api/v1/agents
+  /api/v1/publish
+  /api/v1/subscribe

@@ -1,0 +1,152 @@
+Microservices Implementation Plan :
+
+⚠️ CRITICAL CONSTRAINTS (MUST FOLLOW):
+
+- DO NOT create a parent Maven project
+- DO NOT use <modules> or multi-module structure
+- EACH service must be an independent Spring Boot project
+- EACH service must have its own pom.xml and run independently
+- Services must be created as separate folders/projects
+
+---
+
+1. CREATE INDEPENDENT PROJECTS (NOT MODULES)
+
+Create the following as separate standalone Spring Boot applications:
+
+- eureka-server
+- api-gateway
+- agent-service
+- publish-service
+- subscription-service
+
+Each project must include:
+- pom.xml (standalone, no parent reference)
+- src/main/java
+- src/main/resources
+- application.yml
+
+---
+
+2. CONFIGURE EUREKA SERVER (STANDALONE)
+
+- Enable Eureka Server
+- Run on port 8761
+- No dependency on other services
+
+---
+
+3. CONFIGURE AGENT-SERVICE (STANDALONE)
+
+- Register with Eureka
+- Use H2 database
+- Implement:
+  - Entity (Agent)
+  - Repository
+  - Service
+  - Controller
+- Expose REST APIs: /api/v1/agents
+
+---
+
+4. CONFIGURE PUBLISH-SERVICE (STANDALONE)
+
+- Register with Eureka
+- Use H2 database
+- Implement:
+  - Entity (Publish)
+  - Repository
+  - Service
+  - Controller
+- Add Feign Client to call agent-service
+- Validate agent existence before publishing
+
+---
+
+5. CONFIGURE SUBSCRIPTION-SERVICE (STANDALONE)
+
+- Register with Eureka
+- Use H2 database
+- Implement:
+  - Entity (Subscription)
+  - Repository
+  - Service
+  - Controller
+- Add Feign Client to call agent-service
+- Validate agent before subscription
+
+---
+
+6. CONFIGURE API-GATEWAY (STANDALONE)
+
+- Register with Eureka
+- Use Spring Cloud Gateway
+- Route requests:
+
+  /api/v1/agents/** → agent-service  
+  /api/v1/publish/** → publish-service  
+  /api/v1/subscription/** → subscription-service  
+
+---
+
+7. ENABLE SERVICE DISCOVERY
+
+- All services must:
+  - Use @EnableDiscoveryClient
+  - Register with Eureka
+
+---
+
+8. ENABLE FEIGN CLIENTS
+
+- publish-service → agent-service
+- subscription-service → agent-service
+
+---
+
+9. CONFIGURE APPLICATION.YML PER SERVICE
+
+Each service must define:
+- Unique server.port
+- spring.application.name
+- eureka.client.service-url
+
+---
+
+10. ADD SWAGGER (ALL SERVICES)
+
+- Add OpenAPI dependency
+- Enable Swagger UI at:
+  /swagger-ui.html
+
+---
+
+11. ADD UNIT TESTS (PER SERVICE)
+
+- Service layer tests using Mockito
+- Controller tests using MockMvc
+- Use H2 for integration testing
+
+---
+
+12. VALIDATION STEP (MANDATORY)
+
+Ensure:
+- Each service runs independently
+- No shared pom.xml exists
+- No <modules> tag exists anywhere
+- Services communicate via REST only
+
+---
+
+13. EXECUTION ORDER
+
+Start services in this order:
+
+1. eureka-server
+2. agent-service
+3. publish-service
+4. subscription-service
+5. api-gateway
+
+---

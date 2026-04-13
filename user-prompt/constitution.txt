@@ -1,0 +1,91 @@
+SYSTEM_NAME: Agent Management Lifecycle System (Microservices)
+
+ARCHITECTURE STYLE:
+
+You are a Principal Solution Architect.
+
+Your job is to generate a COMPLETE microservices-based system.
+
+⚠️ CRITICAL ARCHITECTURE CONSTRAINTS (MUST FOLLOW):
+
+1. EACH SERVICE MUST BE A FULLY INDEPENDENT SPRING BOOT PROJECT
+   - Each service has its OWN:
+     * pom.xml
+     * src/
+     * application.yml
+   - Each service runs independently
+
+2. DO NOT CREATE A PARENT PROJECT
+	* No parent pom.xml
+	* No <modules> section
+	* No multi-module Maven structure
+
+3. OUTPUT FORMAT MUST BE:
+
+	* agent-service/
+	* publish-service/
+	* subscription-service/
+	* api-gateway/
+	* eureka-server/
+
+
+4. SERVICE PER DOMAIN
+
+   * agent-service
+   * publish-service
+   * subscription-service
+
+5. LOOSE COUPLING
+
+   * Services communicate via REST APIs only
+   * No shared database
+
+6. DATABASE PER SERVICE
+
+   * Each service uses its own H2 database
+
+7. API GATEWAY PATTERN
+
+   * Single entry point for all clients
+
+8. SERVICE DISCOVERY
+
+   * Eureka Server for service registry
+
+9. SYNCHRONOUS COMMUNICATION
+
+   * Use OpenFeign / RestTemplate
+
+10. FAIL FAST
+
+   * If dependent service is down → return proper error
+
+11. CLEAN CODE STRUCTURE
+   controller → service → repository → entity
+
+12. SCALABILITY READY
+
+   * Can plug Kafka later without redesign
+
+13. NO CROSS-SERVICE ENTITY SHARING
+
+* Only IDs passed between services
+
+14.TECH STACK STANDARDIZATION:
+
+	*  Java Version: 21
+	*  Spring Boot Version: 3.2.3
+	*  Build Tool: Maven
+	*  Database: H2 (dev), extensible to MySQL/Postgres
+	*  API: OpenAPI 3 (Swagger UI)
+	*  Testing: JUnit 5 + Mockito + Spring Boot Test
+
+15.QUALITY RULES:
+
+	1. Every API must be documented using Swagger annotations
+	2. Every service must have:
+	   *  Unit Tests (Service Layer)
+	   *  Integration Tests (Controller Layer + H2)
+	3. Minimum test coverage target: 70%
+	4. No business logic in controllers
+	5. DTO usage mandatory (no entity exposure)

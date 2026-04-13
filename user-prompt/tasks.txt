@@ -1,0 +1,155 @@
+Microservices Execution Tasks
+
+⚠️ CRITICAL RULES:
+
+	* DO NOT create parent project
+	* DO NOT use <modules>
+	* Generate ONE service at a time
+	* Each service must be a standalone Spring Boot project
+
+---
+
+PHASE 1: EUREKA SERVER
+
+	1. Create standalone project: eureka-server
+	2. Add Spring Cloud Netflix Eureka Server dependency
+	3. Create main class with @EnableEurekaServer
+	4. Configure application.yml (port: 8761)
+	5. Run and verify Eureka dashboard
+---
+
+PHASE 2: AGENT-SERVICE
+
+	1. Create standalone project: agent-service
+	2. Add dependencies:
+	   - Spring Web
+	   - Spring Data JPA
+	   - H2
+	   - Eureka Client
+	   - Swagger
+
+	3. Configure application.yml:
+	   - Unique port (e.g., 8081)
+	   - Register with Eureka
+
+	4. Create:
+	   - Agent entity
+	   - AgentRepository
+	   - AgentService
+	   - AgentController (/api/v1/agents)
+
+	5. Enable Swagger UI
+
+	6. Add Unit Tests:
+	   - AgentServiceTest
+	   - AgentControllerTest
+
+	7. Run and verify:
+	   - Service registers in Eureka
+	   - APIs accessible
+
+---
+PHASE 3: PUBLISH-SERVICE
+
+	1. Create standalone project: publish-service
+	2. Add dependencies:
+	   - Spring Web
+	   - Spring Data JPA
+	   - H2
+	   - Eureka Client
+	   - OpenFeign
+	   - Swagger
+
+	3. Configure application.yml:
+	   - Unique port (e.g., 8082)
+
+	4. Enable Feign Clients
+
+	5. Create:
+	   - Publish entity
+	   - PublishRepository
+	   - PublishService
+	   - PublishController (/api/v1/publish)
+
+	6. Create Feign Client:
+	   - Call agent-service to validate agent
+
+	7. Add Unit Tests:
+	   - PublishServiceTest (mock Feign client)
+
+	8. Run and verify:
+	   - Service registers in Eureka
+	   - Agent validation works
+---
+
+PHASE 4: SUBSCRIPTION-SERVICE
+
+	1. Create standalone project: subscription-service
+	2. Add dependencies similar to publish-service
+
+	3. Configure application.yml:
+	   - Unique port (e.g., 8083)
+
+	4. Create:
+	   - Subscription entity
+	   - Repository
+	   - Service
+	   - Controller (/api/v1/subscription)
+
+	5. Create Feign Client:
+	   - Validate agent via agent-service
+
+	6. Add Unit Tests
+
+	7. Run and verify
+
+	---
+
+	PHASE 5: API-GATEWAY
+
+	1. Create standalone project: api-gateway
+	2. Add dependencies:
+	   - Spring Cloud Gateway
+	   - Eureka Client
+
+	3. Configure routes:
+	   - /api/v1/agents/** → agent-service
+	   - /api/v1/publish/** → publish-service
+	   - /api/v1/subscription/** → subscription-service
+
+	4. Configure application.yml (port: 8080)
+
+	5. Run and verify routing
+
+---
+PHASE 6: FINAL VALIDATION
+
+	1. Start all services:
+	   - eureka-server
+	   - agent-service
+	   - publish-service
+	   - subscription-service
+	   - api-gateway
+
+	2. Validate:
+	   - All services registered in Eureka
+	   - Gateway routing works
+	   - Inter-service calls (Feign) working
+
+---
+
+SUCCESS CRITERIA:
+
+	✔ No parent pom.xml  
+	✔ No <modules> anywhere  
+	✔ Each service runs independently  
+	✔ Services communicate via REST  
+	✔ Swagger UI available per service  
+
+---
+
+GOAL:
+
+Produce 5 independent, production-ready Spring Boot microservices
+that can be developed, run, and deployed separately.
+
