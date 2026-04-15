@@ -1,0 +1,24 @@
+# Agent Service - Spring Boot Microservice
+
+This is the Agent Service for the Agent Lifecycle microservices system.
+
+## Structure
+- Standalone Maven project (no parent POM)
+- Spring Boot 3.2.3
+- Spring Web, Spring Data JPA, H2, Eureka Client, Swagger/OpenAPI
+
+## How to Run
+1. Build with Maven:
+   ```sh
+   mvn clean package
+   ```
+2. Run the application:
+   ```sh
+   java -jar target/agent-service-*.jar
+   ```
+3. Access API docs at: http://localhost:8081/swagger-ui.html
+
+## Notes
+- No parent pom.xml or <modules> used.
+- This service is independent and can be deployed separately.
+- Registers with Eureka at startup.

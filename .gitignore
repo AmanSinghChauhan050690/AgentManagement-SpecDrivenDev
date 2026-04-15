@@ -1,0 +1,51 @@
+# Java/Spring Boot
+*.class
+*.jar
+*.war
+*.iml
+*.log
+*.tmp
+*.swp
+*.swo
+*.bak
+*.orig
+*.rej
+*.DS_Store
+.idea/
+.vscode/
+target/
+bin/
+out/
+logs/
+*.db
+*.h2.db
+*.mv.db
+*.trace.db
+.env*
+node_modules/
+coverage/
+# Maven
+.mvn/
+!**/src/**
+# OS
+Thumbs.db
+.DS_Store
+# Others
+*.pid
+*.seed
+*.pid.lock
+*.lock
+*.gz
+*.zip
+*.tar
+*.tar.gz
+*.rar
+*.7z
+*.bak
+*.tmp
+*.swp
+*.swo
+*.old
+*.orig
+*.rej
+*.log*

@@ -1,2 +1,0 @@
-Generate each service one-by-one.
-Wait for confirmation before generating next service.
